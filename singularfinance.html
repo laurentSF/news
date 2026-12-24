@@ -25,7 +25,12 @@
       --font:      'Space Grotesk', sans-serif;
     }
 
-    html { scroll-behavior: smooth; }
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
 
     body {
       background: var(--bg);
@@ -62,11 +67,13 @@
     /* ── HERO ───────────────────────────────── */
     #hero {
       position: relative;
-      min-height: 100vh;
+      height: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 60px;
+      align-items: flex-start;
+      padding: 88px 60px 48px;
       overflow: hidden;
     }
 
@@ -84,15 +91,16 @@
       position: relative;
       z-index: 2;
       max-width: 820px;
+      width: 100%;
     }
 
     .hero-headline {
-      font-size: clamp(42px, 6vw, 82px);
+      font-size: clamp(36px, 6vw, 82px);
       font-weight: 700;
       line-height: 1.0;
       letter-spacing: -0.02em;
       text-transform: uppercase;
-      margin-bottom: 40px;
+      margin-bottom: clamp(20px, 4vh, 40px);
     }
 
     .hero-headline em {
@@ -100,77 +108,67 @@
       color: var(--accent);
     }
 
-    .hero-quote {
+    .hero-tagline {
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 18px;
-      max-width: 520px;
+      max-width: 560px;
     }
 
-    .hero-quote-bar {
+    .hero-tagline-bar {
       flex-shrink: 0;
       width: 2px;
-      height: 48px;
       background: var(--accent);
-      margin-top: 4px;
     }
 
-    .hero-quote p {
-      font-size: 15px;
-      font-weight: 300;
-      font-style: italic;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.55;
-    }
-
-    .hero-quote cite {
-      display: block;
-      font-size: 11px;
+    .hero-tagline p {
+      font-size: clamp(14px, 1.7vw, 18px);
+      font-weight: 400;
       font-style: normal;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .hero-scroll-line {
-      position: absolute;
-      bottom: 40px;
-      left: 60px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      z-index: 2;
-    }
-
-    .hero-scroll-line::before {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 1px;
-      background: var(--muted);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.5;
+      letter-spacing: 0.01em;
     }
 
     /* ── RESPONSIVE ─────────────────────────── */
     @media (max-width: 900px) {
       nav { padding: 24px 32px; }
 
-      #hero { padding-left: 32px; padding-right: 32px; }
-
-      .hero-scroll-line { left: 32px; }
+      #hero { padding: 80px 32px 40px; }
     }
 
     @media (max-width: 600px) {
       nav { padding: 20px 24px; }
 
-      #hero { padding: 120px 24px 80px; }
-      .hero-scroll-line { left: 24px; }
+      #hero { padding: 76px 24px 32px; }
+
+      .hero-headline {
+        font-size: clamp(32px, 9.2vw, 48px);
+      }
+
+      .hero-tagline { gap: 14px; }
+    }
+
+    @media (max-height: 700px) {
+      #hero { padding-top: 72px; padding-bottom: 24px; }
+
+      .hero-headline {
+        font-size: clamp(28px, 7vh, 56px);
+        margin-bottom: 16px;
+      }
+
+      .hero-tagline p { font-size: 14px; }
+    }
+
+    @media (max-height: 520px) {
+      nav { padding-top: 14px; padding-bottom: 14px; }
+
+      #hero { padding-top: 56px; padding-bottom: 16px; }
+
+      .hero-headline {
+        font-size: clamp(24px, 8vh, 40px);
+        margin-bottom: 12px;
+      }
     }
   </style>
 </head>
@@ -190,16 +188,11 @@
         Hands-On Advice<br>In Your <em>Boardroom</em>
       </h1>
 
-      <div class="hero-quote">
-        <div class="hero-quote-bar"></div>
-        <div>
-          <p>“Today's ‘best practices’ lead to dead ends; the best paths are new and untried.”</p>
-          <cite>— Peter Thiel</cite>
-        </div>
+      <div class="hero-tagline">
+        <div class="hero-tagline-bar"></div>
+        <p>No management theatre. Conviction rather than consensus. Real decisions, from people who actually build agents.</p>
       </div>
     </div>
-
-    <div class="hero-scroll-line">Scroll</div>
   </section>
 
   <script>
